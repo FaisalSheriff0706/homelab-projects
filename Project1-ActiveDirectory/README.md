@@ -132,3 +132,29 @@ Set-ADAccountPassword -Identity jsmith -Reset `
 
 ```
 
+## ABC Corporation Enterprise Scenario
+
+Simulated a 150-employee company with 4 departments.
+
+### OU Structure
+- ABC → Users (HR, Finance, IT, Sales)
+- ABC → Computers
+- ABC → Servers  
+- ABC → Groups
+
+### Users created: 12 across all departments
+### Security groups: HR-Staff, Finance-Staff, 
+IT-Staff, Sales-Staff, IT-Admins, Managers, All-Staff
+
+### Shared folders with NTFS permissions
+- \\DC01\HR — HR-Staff only
+- \\DC01\Finance — Finance-Staff only
+- \\DC01\IT — IT-Staff only
+- \\DC01\Sales — Sales-Staff only
+
+### Group Policy Objects deployed
+- ABC-DisableUSB — blocks USB storage for all staff
+- ABC-ScreenTimeout — 10 min lock for all staff
+- ABC-DriveMappings — H/F/I/S drives by department
+- Restrict-ControlPanel-NonIT — blocks HR/Finance/Sales
+- Fine-Grained Password Policy — 14 char for IT-Admins
